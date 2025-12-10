@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Result | Spamdetector{% endblock %}
+
+{% block content %}
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+  .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+
+<section class="container res-root py-5">
+
+  {# Use server-side overall (guaranteed) #}
+  {% set total_votes = result|length %}
+  {# compute spam_votes in template for display only (optional) #}
+  {% set spam_votes_display = 0 %}
+  {% for v in result.values() %}
+    {% set vnorm = v|string|trim|lower %}
+    {% if vnorm == 'spam' or vnorm.startswith('spam') %}
+      {% set spam_votes_display = spam_votes_display + 1 %}
+    {% endif %}
+  {% endfor %}
+
+  <div class="res-banner {% if overall == 'Spam' %}res-banner--spam{% else %}res-banner--safe{% endif %} mb-4">
+    <div class="res-banner-inner d-flex align-items-center gap-3">
+      <div class="res-banner-icon">
+        {% if overall == 'Spam' %}
+          <span class="material-symbols-outlined">warning</span>
+        {% else %}
+          <span class="material-symbols-outlined filled">mail_shield</span>
+        {% endif %}
+      </div>
+      <div>
+        {% if overall == 'Spam' %}
+          <h1 class="res-banner-title">Be Alert. It's a Spam Message.</h1>
+          <p class="res-banner-sub">Majority of models flagged this message as spam. Proceed with caution.</p>
+        {% else %}
+          <h1 class="res-banner-title">Keep Going. The Message is Safe.</h1>
+          <p class="res-banner-sub">Most models consider this message legitimate — still review if unsure.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card res-card p-3 shadow-sm">
+        <div class="res-section-heading mb-3">Submitted Message</div>
+        <pre class="res-message p-3 rounded bg-light border">{{ message|e }}</pre>
+
+        <div class="res-section-heading mt-4">Summary</div>
+        <div class="res-summary d-flex gap-3 flex-wrap">
+          <div class="res-stat">
+            <div class="res-stat-num">{{ total_votes }}</div>
+            <div class="res-stat-label">Models</div>
+          </div>
+          <div class="res-stat">
+            <div class="res-stat-num">{{ spam_votes_display }}</div>
+            <div class="res-stat-label">Spam Votes</div>
+          </div>
+          <div class="res-stat">
+            <div class="res-stat-num">{{ total_votes - spam_votes_display }}</div>
+            <div class="res-stat-label">Safe Votes</div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> Check another message
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card res-card p-3 shadow-sm">
+        <div class="res-section-heading mb-3">Model Predictions</div>
+
+        <div class="res-model-list">
+          {% for model_name, vote in result.items() %}
+            {% set vnorm = vote|string|trim|lower %}
+            <div class="res-model-row d-flex justify-content-between align-items-center py-2">
+              <div class="res-model-name">{{ model_name }}</div>
+              <div class="res-model-badge {% if vnorm == 'spam' or vnorm.startswith('spam') %}res-badge--spam{% else %}res-badge--safe{% endif %}">
+                {{ vote }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="mt-4">
+          <small class="text-muted">Predictions are produced by independent models. Majority decides the banner above.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="model-json">
+    {{ {'overall': overall, 'models': result, 'message': message} | tojson }}
+  </script>
+
+</section>
+{% endblock %}

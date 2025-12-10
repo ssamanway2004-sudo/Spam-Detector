@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+{% block title %}Spamdetector — Home{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="home-hero">
+  <div class="home-hero-overlay">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left content (center-left on large screens) -->
+        <div class="col-lg-7 hero-left">
+          <h1 class="hero-title audiowide-regular">SpamDetector: Where AI Meets Inbox Security</h1>
+
+          <p class="hero-sub genos-600">
+            A cutting-edge machine learning project built to recognize hidden spam patterns, protect users from digital clutter, and deliver smarter communication experiences.
+          </p>
+
+          <div class="hero-cta mt-4">
+            <a class="btn-ghost btn-white me-3" href="{{ url_for('index') }}">
+              <i class="bi bi-search me-2"></i> Check Spam
+            </a>
+            <a class="btn-ghost btn-red" href="{{ url_for('about') }}">
+              <i class="bi bi-info-circle me-2"></i> Know More
+            </a>
+          </div>
+        </div>
+
+        <!-- Right visual / summary on larger screens -->
+       <!-- <div class="col-lg-5 d-none d-lg-block">
+          <div class="hero-card p-4 rounded">
+            <h5 class="mb-3">Quick Demo</h5>
+            <p class="mb-3 small text-muted">
+              Try the quick-check tool to analyze short phrases or messages right away. It uses a simple keyword model as the first line of defense.
+            </p>
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('index') }}">
+              Try Quick Check
+            </a>
+          </div>-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title ">Why choose SpamDetector?</h2>
+      <p class="text-muted mb-0">Fast, understandable, and built with extensibility in mind — a great starting point for real spam prevention.</p>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="feature-box p-4 h-100 d-flex">
+          <div class="me-3">
+            <div class="feature-icon-wrapper"><i class="bi bi-robot feature-icon"></i></div>
+          </div>
+          <div>
+            <h5 class="feature-title">AI-first Design</h5>
+            <p class="feature-text">Architecture built so you can add machine-learning models as the next step — plug-and-play friendly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-box p-4 h-100 d-flex">
+          <div class="me-3">
+            <div class="feature-icon-wrapper"><i class="bi bi-shield-lock feature-icon"></i></div>
+          </div>
+          <div>
+            <h5 class="feature-title">Privacy-minded</h5>
+            <p class="feature-text">Local quick-checks and safe handling of user input — ready to be extended with secure logging and anonymization.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-box p-4 h-100 d-flex">
+          <div class="me-3">
+            <div class="feature-icon-wrapper"><i class="bi bi-speedometer2 feature-icon"></i></div>
+          </div>
+          <div>
+            <h5 class="feature-title">Lightweight & Fast</h5>
+            <p class="feature-text">Minimal front-end footprint and a tiny server-side rule set that returns results instantly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- HOW IT WORKS — Interactive Section -->
+<section id="how-it-works" class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="hiw-title">How it works — quick & clear</h2>
+      <p class="text-muted hiw-sub">
+        Inspect, analyze and protect — four simple steps to detect spam. Click any step to learn more.
+      </p>
+    </div>
+
+    <div class="row align-items-start g-4">
+      <!-- Left: Steps -->
+      <div class="col-lg-6">
+        <div class="hiw-steps" role="tablist" aria-label="How SpamDetector works">
+          <button class="hiw-step hiw-step--active" data-step="1" role="tab" aria-selected="true" aria-controls="hiw-detail-1" id="hiw-step-1">
+            <div class="hiw-step-icon"><i class="bi bi-archive"></i></div>
+            <div class="hiw-step-head">
+              <div class="hiw-step-number">01</div>
+              <div class="hiw-step-title">Capture text</div>
+            </div>
+          </button>
+
+          <button class="hiw-step" data-step="2" role="tab" aria-selected="false" aria-controls="hiw-detail-2" id="hiw-step-2">
+            <div class="hiw-step-icon"><i class="bi bi-text-paragraph"></i></div>
+            <div class="hiw-step-head">
+              <div class="hiw-step-number">02</div>
+              <div class="hiw-step-title">Preprocess & NLP</div>
+            </div>
+          </button>
+
+          <button class="hiw-step" data-step="3" role="tab" aria-selected="false" aria-controls="hiw-detail-3" id="hiw-step-3">
+            <div class="hiw-step-icon"><i class="bi bi-robot"></i></div>
+            <div class="hiw-step-head">
+              <div class="hiw-step-number">03</div>
+              <div class="hiw-step-title">Model scoring</div>
+            </div>
+          </button>
+
+          <button class="hiw-step" data-step="4" role="tab" aria-selected="false" aria-controls="hiw-detail-4" id="hiw-step-4">
+            <div class="hiw-step-icon"><i class="bi bi-shield-check"></i></div>
+            <div class="hiw-step-head">
+              <div class="hiw-step-number">04</div>
+              <div class="hiw-step-title">Action & feedback</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Detail panel -->
+      <div class="col-lg-6">
+        <div class="hiw-panel">
+          <div class="hiw-detail hiw-detail--active" id="hiw-detail-1" role="tabpanel" aria-labelledby="hiw-step-1">
+            <h4>Capture text</h4>
+            <p>Users paste a message or submit text from a contact form. The service receives content securely and prepares it for fast analysis.</p>
+            <ul>
+              <li>Client-side form or API input</li>
+              <li>Sanitize & trim input</li>
+            </ul>
+          </div>
+
+          <div class="hiw-detail" id="hiw-detail-2" role="tabpanel" aria-labelledby="hiw-step-2" hidden>
+            <h4>Preprocess & NLP</h4>
+            <p>Tokenization, normalization, and feature extraction (TF-IDF, embeddings). This converts text into model-ready numeric features.</p>
+            <ul>
+              <li>Lowercasing, removing noise</li>
+              <li>Keyword extraction & embeddings</li>
+            </ul>
+          </div>
+
+          <div class="hiw-detail" id="hiw-detail-3" role="tabpanel" aria-labelledby="hiw-step-3" hidden>
+            <h4>Model scoring</h4>
+            <p>Run one or more models (baseline rules, classical ML, or deep models) and compute a spam score or label with confidence.</p>
+            <ul>
+              <li>Ensemble scoring & thresholding</li>
+              <li>Fast fallback to lightweight rules</li>
+            </ul>
+          </div>
+
+          <div class="hiw-detail" id="hiw-detail-4" role="tabpanel" aria-labelledby="hiw-step-4" hidden>
+            <h4>Action & feedback</h4>
+            <p>Return the result to the user or system, log decisions (optionally anonymized), and use feedback to retrain models over time.</p>
+            <ul>
+              <li>Return label + confidence</li>
+              <li>Store feedback for continuous learning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- END HOW IT WORKS -->
+
+<!-- TECHNOLOGIES USED -->
+<section class="py-5 bg-light" id="technologies">
+  <div class="container text-center">
+    <h2 class="section-title mb-3">Technologies Used in Spam Detection</h2>
+    <p class="text-muted mb-5">
+      Each technology below plays a vital role in ensuring accurate, fast, and scalable spam detection.
+    </p>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Machine Learning -->
+      <div class="col-md-4">
+        <div class="tech-card h-100">
+          <i class="bi bi-robot tech-icon"></i>
+          <h5 class="tech-title mt-3">Machine Learning</h5>
+          <p class="tech-desc">
+            The core "brain" of the system — trained AI models that learn to tell spam from real content.
+          </p>
+        </div>
+      </div>
+
+      <!-- Python -->
+      <div class="col-md-4">
+        <div class="tech-card h-100">
+          <i class="bi bi-filetype-py tech-icon"></i>
+          <h5 class="tech-title mt-3">Python</h5>
+          <p class="tech-desc">
+            The main programming language powering ML — with tools like Scikit-learn, TensorFlow, and PyTorch.
+          </p>
+        </div>
+      </div>
+
+      <!-- NLP -->
+      <div class="col-md-4">
+        <div class="tech-card h-100">
+          <i class="bi bi-chat-text-fill tech-icon"></i>
+          <h5 class="tech-title mt-3">Natural Language Processing (NLP)</h5>
+          <p class="tech-desc">
+            Helps analyze and understand text patterns, detecting spammy keywords and phrasing.
+          </p>
+        </div>
+      </div>
+
+      <!-- REST APIs -->
+      <div class="col-md-4">
+        <div class="tech-card h-100">
+          <i class="bi bi-code-slash tech-icon"></i>
+          <h5 class="tech-title mt-3">REST APIs</h5>
+          <p class="tech-desc">
+            Enables communication between web apps and the spam detection service — sending data and receiving instant results.
+          </p>
+        </div>
+      </div>
+
+      <!-- Real-time Database -->
+      <div class="col-md-4">
+        <div class="tech-card h-100">
+          <i class="bi bi-lightning-fill tech-icon"></i>
+          <h5 class="tech-title mt-3">Real-time Database (Redis)</h5>
+          <p class="tech-desc">
+            Speeds up lookups and caching to deliver results in milliseconds using in-memory data storage.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cloud Infrastructure -->
+      <div class="col-md-4">
+        <div class="tech-card h-100">
+          <i class="bi bi-cloud-fill tech-icon"></i>
+          <h5 class="tech-title mt-3">Cloud Infrastructure</h5>
+          <p class="tech-desc">
+            Ensures scalability and uptime — hosted on platforms like AWS, Google Cloud, or Azure for high availability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA FOOTER -->
+<section class="py-5">
+  <div class="container text-center">
+    <div class="p-4 rounded bg-white shadow-sm d-inline-block">
+      <h5 class="mb-2">Ready to try?</h5>
+      <p class="mb-3 text-muted">Analyze a message now — takes a few seconds.</p>
+      <a class="btn btn-primary me-2" href="{{ url_for('index') }}"><i class="bi bi-search me-2"></i> Check Spam</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('about') }}"><i class="bi bi-info-circle me-2"></i> Learn More</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

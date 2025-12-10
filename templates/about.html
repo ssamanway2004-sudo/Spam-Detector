@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+{% block title %}About Us | Spamdetector{% endblock %}
+
+{% block content %}
+
+<!-- HERO (image + heading) -->
+<section class="home-hero">
+  <div class="home-hero-overlay">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left content (center-left on large screens) -->
+        <div class="col-lg-7 hero-left">
+          <h1 class="hero-title audiowide-regular">About SpamDetector</h1>
+
+          <p class="hero-sub genos-600">
+           We help you quickly identify and filter unwanted spam messages with a simple, easy-to-use tool powered by practical machine learning techniques. 
+          </p>
+
+          <div class="hero-cta mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary me-2">
+            <i class="bi bi-search me-2"></i> Try Quick Check
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn btn-outline-light">
+            <i class="bi bi-envelope me-2"></i> Contact Us
+          </a>
+          </div>
+        </div>
+
+        <!-- Right visual / summary on larger screens -->
+       <!-- <div class="col-lg-5 d-none d-lg-block">
+          <div class="hero-card p-4 rounded">
+            <h5 class="mb-3">Quick Demo</h5>
+            <p class="mb-3 small text-muted">
+              Try the quick-check tool to analyze short phrases or messages right away. It uses a simple keyword model as the first line of defense.
+            </p>
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('index') }}">
+              Try Quick Check
+            </a>
+          </div>-->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE TEXT SECTION -->
+<section class="py-4 core-text-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h4 class="card-heading"><i class="bi bi-bullseye text-primary me-2"></i> Our Mission</h4>
+            <p class="card-text">
+              In an age of information overload, unwanted messages are more than an annoyance—they can be a security risk.
+              SpamDetector was built to demonstrate the core principles of spam detection and provide a practical, extendable tool.
+            </p>
+            <p class="text-muted mb-0 small">
+              Ideal for learning, prototyping, and as a base for more advanced models.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h4 class="card-heading"><i class="bi bi-code-slash text-primary me-2"></i> How It Works</h4>
+            <p class="card-text">
+              Currently, the app uses a lightweight keyword-and-pattern based detection for quick checks, which can be upgraded to ML/NLP pipelines.
+              The system is designed to be modular — add models, caching, or API integrations as needed.
+            </p>
+            <p class="text-muted mb-0 small">
+              This starter architecture focuses on clarity and safety — easy to audit and extend.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE GRID -->
+<!--<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h3 class="section-title">What you get</h3>
+      <p class="text-muted mb-0">A clear, extendable spam-detection base you can plug into your app or service.</p>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="feature p-4 h-100 text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-robot"></i></div>
+          <h5>AI-ready</h5>
+          <p class="text-muted small">Designed so you can replace the placeholder rule with an ML model quickly.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature p-4 h-100 text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-shield-lock"></i></div>
+          <h5>Privacy-first</h5>
+          <p class="text-muted small">Local quick-checks and simple input handling make it easy to add anonymization later.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature p-4 h-100 text-center">
+          <div class="feature-icon mb-3"><i class="bi bi-speedometer2"></i></div>
+          <h5>Fast responses</h5>
+          <p class="text-muted small">Simple rules return results instantly — great for prototypes and demos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>-->
+
+
+
+<!-- RESULTS / ANALYSIS BOX (NAVY BLUE RECTANGLE) -->
+<!--<section class="py-5">-->
+  <section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title ">What We Offer?</h2>
+      <p class="text-muted mb-0">Fast, understandable, and built with extensibility in mind — a great starting point for real spam prevention.</p>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="feature-box p-4 h-100 d-flex">
+          <div class="me-3">
+            <div class="feature-icon mb-3"><i class="bi bi-robot feature-icon"></i></div>
+          </div>
+          <div>
+            <h5 class="feature-title">AI-ready</h5>
+            <p class="feature-text">Architecture built so you can add machine-learning models as the next step — plug-and-play friendly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-box p-4 h-100 d-flex">
+          <div class="me-3">
+            <div class="feature-icon mb-3"><i class="bi bi-shield-lock feature-icon"></i></div>
+          </div>
+          <div>
+            <h5 class="feature-title">Privacy-first</h5>
+            <p class="feature-text">Local quick-checks and safe handling of user input — ready to be extended with secure logging and anonymization.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-box p-4 h-100 d-flex">
+          <div class="me-3">
+            <div class="feature-icon mb-3"><i class="bi bi-speedometer2 feature-icon"></i></div>
+          </div>
+          <div>
+            <h5 class="feature-title">Fast responses</h5>
+            <p class="feature-text">Minimal front-end footprint and a tiny server-side rule set that returns results instantly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Team section -->
+<section class="py-5" id="team">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="team-title">Meet the Team</h2>
+      <p class="team-sub">Small, focused, and obsessed with making your inbox safer — the people behind SpamDetector.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center team-grid">
+      <!-- Member 1 -->
+      <div class="col-sm-10 col-md-6 col-lg-4">
+        <article class="team-card">
+          <div class="team-photo-wrap">
+            <img src="https://i.pinimg.com/1200x/e6/92/15/e692151bfc86c7d523697aa0dbd1a5d0.jpg"
+                 alt="Team member - male" class="team-photo">
+          </div>
+          <div class="team-body">
+            <h4 class="team-name">Amit Roy</h4>
+            <div class="team-role">Lead ML Engineer</div>
+            <p class="team-bio">Builds and tunes the core spam models. Loves feature engineering and error analysis.</p>
+            <div class="team-socials" aria-hidden="true">
+              <a href="#" class="team-social" title="Twitter"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="team-social" title="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" class="team-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="col-sm-10 col-md-6 col-lg-4">
+        <article class="team-card">
+          <div class="team-photo-wrap">
+            <img src="https://i.pinimg.com/1200x/0b/cc/8e/0bcc8e9e3bdd0e23eff5efc7e47f0e7c.jpg"
+                 alt="Team member - female" class="team-photo">
+          </div>
+          <div class="team-body">
+            <h4 class="team-name">Riya Sen</h4>
+            <div class="team-role">NLP Specialist</div>
+            <p class="team-bio">Designs text preprocessing pipelines and interpretable NLP features for high accuracy.</p>
+            <div class="team-socials" aria-hidden="true">
+              <a href="#" class="team-social" title="Twitter"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="team-social" title="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" class="team-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="col-sm-10 col-md-6 col-lg-4">
+        <article class="team-card">
+          <div class="team-photo-wrap">
+            <img src="https://i.pinimg.com/1200x/b6/2f/f1/b62ff143f0193144be74b5e3533ae555.jpg"
+                 alt="Team member - female" class="team-photo">
+          </div>
+          <div class="team-body">
+            <h4 class="team-name">Neha Mitra</h4>
+            <div class="team-role">Frontend & UX</div>
+            <p class="team-bio">Crafts the UI/UX and ensures the product is easy and delightful for users.</p>
+            <div class="team-socials" aria-hidden="true">
+              <a href="#" class="team-social" title="Twitter"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="team-social" title="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" class="team-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <div class="container">
+    <div class="analysis-box rounded shadow-lg p-4 p-md-5">
+      <div class="row align-items-center">
+        <!-- Users -->
+        <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+          <div class="users-large">1,000,000+</div>
+          <div class="users-label">Happy Users</div>
+        </div>
+
+        <!-- Parameters (three items) -->
+        <div class="col-md-8">
+          <div class="row gx-3">
+            <div class="col-sm-4 mb-3">
+              <div class="param">
+                <div class="param-title">Messages Analyzed</div>
+                <div class="param-value">12,345,678</div>
+              </div>
+            </div>
+
+            <div class="col-sm-4 mb-3">
+              <div class="param">
+                <div class="param-title">Avg. Latency</div>
+                <div class="param-value">45 ms</div>
+              </div>
+            </div>
+
+            <div class="col-sm-4 mb-3">
+              <div class="param">
+                <div class="param-title">Detection Accuracy</div>
+                <div class="param-value">92%</div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-2 mb-0 text-white-50 small">Live metrics give a snapshot of system performance and reach — replace with real stats later.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+

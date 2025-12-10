@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | Spamdetector{% endblock %}
+
+{% block content %}
+<div class="git-contact-wrapper">
+  <div class="git-contact-card">
+
+    <!-- close button -->
+    <button class="git-close-btn" aria-label="Close" onclick="document.querySelector('.git-contact-card').remove();">✕</button>
+
+    <!-- left image panel -->
+    <aside class="git-info-panel" aria-hidden="true">
+      <div class="git-info-inner">
+        <div>
+          <h3 class="git-info-title audiowide-regular">Spamdetector</h3>
+          <p class="git-info-text genos-600">
+            We create delightful digital experiences that help organisations solve problems and scale securely.
+          </p>
+        </div>
+
+        <div class="git-social-icons">
+          <a href="#" aria-label="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="twitter"><i class="bi bi-twitter"></i></a>
+          <a href="#" aria-label="linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- right form panel -->
+    <main class="git-form-panel">
+      <div class="git-form-inner">
+        <!-- flashed messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="git-flash-messages">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <h3 class="git-form-title genos-600">Get in Touch</h3>
+        <p class="git-form-sub">24/7 — we will answer your questions and problems.</p>
+
+        <form id="gitContactForm" action="{{ url_for('contact') }}" method="post" autocomplete="off" novalidate>
+          <div class="git-form-row">
+            <div class="git-form-group">
+              <label class="git-label small">First name</label>
+              <input name="first_name" type="text" class="form-control git-input" placeholder="First name" required>
+            </div>
+
+            <div class="git-form-group">
+              <label class="git-label small">Last name</label>
+              <input name="last_name" type="text" class="form-control git-input" placeholder="Last name" required>
+            </div>
+          </div>
+
+          <div class="git-form-row mt-3">
+            <div class="git-form-group">
+              <label class="git-label small">Email</label>
+              <input name="email" type="email" class="form-control git-input" placeholder="Email" required>
+            </div>
+
+            <div class="git-form-group">
+              <label class="git-label small">Phone</label>
+              <input name="phone" type="tel" class="form-control git-input" placeholder="Phone (optional)">
+            </div>
+          </div>
+
+          <div class="git-form-row mt-3">
+            <div class="git-form-group full-width">
+              <label class="git-label small">Describe your issue</label>
+              <textarea name="message" class="form-control git-textarea" rows="4" placeholder="Describe your issue" required></textarea>
+            </div>
+          </div>
+
+          <div class="git-button-wrapper mt-4">
+            <button type="submit" class="btn btn-primary git-submit-btn">
+              <i class="bi bi-send-fill me-2"></i> Send message
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+  </div> <!-- .git-contact-card -->
+</div> <!-- .git-contact-wrapper -->
+{% endblock %}

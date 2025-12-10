@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Spamdetector{% endblock %}</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
+  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts for Home Page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Genos:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <!-- Your Custom CSS (loads after Bootstrap) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <!-- head: Material Symbols (single include) -->
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+<style>
+  /* Default outlined; use .filled to flip FILL to 1 */
+  .material-symbols-outlined { 
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+  .material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+</style>
+
+</head>
+
+ <body class="d-flex flex-column min-vh-100">
+
+  <!-- Responsive Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <!-- Brand now links to Home Page -->
+      <a class="navbar-brand" href="{{ url_for('home') }}">
+        <i class="bi bi-shield-check"></i>
+        Spamdetector
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home link now points to home.html -->
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == url_for('home') %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == url_for('index') %}active{% endif %}" href="{{ url_for('index') }}">Check Spam</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == url_for('about') %}active{% endif %}" href="{{ url_for('about') }}">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == url_for('contact') %}active{% endif %}" href="{{ url_for('contact') }}">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- =================== FOOTER =================== -->
+  <!-- Footer -->
+<footer class="mt-auto bg-dark text-white text-center py-3">
+  <div class="container">
+
+    <!-- Top Row -->
+    <div class="row gy-3 align-items-center justify-content-center">
+      
+      <!-- Brand + Tagline -->
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-2">
+          <i class="bi bi-shield-check me-1"></i> SpamDetector
+        </h5>
+        <p class="small mb-0 text-secondary">
+          AI-powered spam detection for safer communication.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4">
+        <h6 class="text-uppercase small fw-bold mb-2">Quick Links</h6>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <a href="{{ url_for('home') }}" class="text-white text-decoration-none small">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+          <a href="{{ url_for('about') }}" class="text-white text-decoration-none small">
+            <i class="bi bi-info-circle"></i> About
+          </a>
+          <a href="{{ url_for('contact') }}" class="text-white text-decoration-none small">
+            <i class="bi bi-envelope"></i> Contact
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-4">
+        <h6 class="text-uppercase small fw-bold mb-2">Contact</h6>
+        <p class="small mb-1"><i class="bi bi-geo-alt"></i> Kolkata, India</p>
+        <p class="small mb-1">
+          <i class="bi bi-telephone"></i> 
+          <a href="tel:+911234567890" class="text-white text-decoration-none">+91 12345 67890</a>
+        </p>
+        <p class="small mb-0">
+          <i class="bi bi-envelope"></i>
+          <a href="mailto:support@spamdetector.com" class="text-white text-decoration-none">support@spamdetector.com</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-secondary my-3">
+
+    <!-- Bottom Line -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+      <p class="mb-2 mb-md-0">&copy; {{ current_year }} <strong>SpamDetector</strong>. All rights reserved.</p>
+      <div>
+        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-white me-3"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-white"><i class="bi bi-github"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- =================== END FOOTER =================== -->
+
+  <!-- Bootstrap JS Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script>
+  // Small accessible tab-like behavior for the How It Works section
+  (function () {
+    const steps = document.querySelectorAll('#how-it-works .hiw-step');
+    const details = document.querySelectorAll('#how-it-works .hiw-detail');
+
+    if (!steps.length) return;
+
+    function activate(stepEl) {
+      // deactivate all
+      steps.forEach(s => {
+        s.classList.remove('hiw-step--active');
+        s.setAttribute('aria-selected', 'false');
+      });
+      details.forEach(d => {
+        d.hidden = true;
+      });
+
+      // activate the chosen one
+      stepEl.classList.add('hiw-step--active');
+      stepEl.setAttribute('aria-selected', 'true');
+      const id = 'hiw-detail-' + stepEl.dataset.step;
+      const panel = document.getElementById(id);
+      if (panel) {
+        panel.hidden = false;
+        // move focus to detail for keyboard users (optional)
+        // panel.focus();
+      }
+    }
+
+    // click behavior
+    steps.forEach(s => {
+      s.addEventListener('click', () => activate(s));
+      s.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate(s);
+        }
+        // left / right arrows navigate on small screens: optional
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          const next = s.nextElementSibling || steps[0];
+          next && next.focus();
+        }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          const prev = s.previousElementSibling || steps[steps.length-1];
+          prev && prev.focus();
+        }
+      });
+    });
+
+    // initialize (ensure first is active)
+    activate(steps[0]);
+  })();
+</script>
+
+
+
+
+</body>
+</html>
